@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- KSP scans every DLL below GameData. Keep all build/test intermediates outside it. -->
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)..\..\..\..\BuildArtifacts\CraftSavePathFix\obj\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>
