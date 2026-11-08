@@ -13,8 +13,8 @@ using Debug = UnityEngine.Debug;
 
 [assembly: KSPAssembly("CraftSavePathFix", 0, 1)]
 [assembly: KSPAssemblyDependency("HarmonyKSP", 1, 0)]
-[assembly: AssemblyVersion("0.1.3.0")]
-[assembly: AssemblyFileVersion("0.1.3.0")]
+[assembly: AssemblyVersion("0.1.4.0")]
+[assembly: AssemblyFileVersion("0.1.4.0")]
 
 namespace ArmorOverhaul.CraftPaths
 {
@@ -76,7 +76,7 @@ namespace ArmorOverhaul.CraftPaths
             internal Action Completion;
             internal long Generation;
         }
-        private sealed class ButtonScope { internal ButtonScope Previous; }
+        private sealed class ButtonScope { internal ButtonScope Previous; internal long Before; }
         private sealed class WindowScope
         {
             internal WindowScope Previous;
@@ -155,7 +155,7 @@ namespace ArmorOverhaul.CraftPaths
                 GameEvents.onEditorShipModified.Add(OnShipModified);
                 GameEvents.onGameSceneLoadRequested.Add(OnSceneRequested);
                 ready = true;
-                Debug.Log(LogPrefix + "v0.1.3 core ready; persistent across scenes. Craft Organizer adapters deferred until the first settled editor frame.");
+                Debug.Log(LogPrefix + "v0.1.4 core ready; persistent across scenes. Craft Organizer adapters deferred until the first settled editor frame.");
             }
             catch (Exception error)
             {
@@ -418,6 +418,7 @@ namespace ArmorOverhaul.CraftPaths
                 string target = Target();
                 document.Validate(target, false);
                 SelectDefault(Path.GetDirectoryName(target));
+                Debug.Log(LogPrefix + "Save request: " + target);
                 long before = successfulWrites;
                 Callback callback = __0;
                 __0 = delegate
@@ -734,10 +735,16 @@ namespace ArmorOverhaul.CraftPaths
         {
             __state = null;
             if (!Current) return true;
-            // KCO's Save button pre-writes BEFORE invoking the next ButtonManager
-            // delegate (the real editor Save). Skip only that redundant pre-write;
-            // preserve the delegate chain so stock can show its overwrite question.
-            if (organizerButton != null) return false;
+            // KCO registers NullMethod as ButtonManager's terminal scene delegate;
+            // InvokeNextDelegate does NOT eventually invoke the stock Save handler.
+            // Replace KCO's direct write with an explicit stock save request here,
+            // preserving its confirmation UI and the remaining mod delegate chain.
+            if (organizerButton != null)
+            {
+                AccessTools.Method(typeof(EditorLogic), "saveShip", new[] { typeof(Callback) })
+                    .Invoke(EditorLogic.fetch, new object[] { new Callback(delegate {}) });
+                return false;
+            }
             if (organizerWindow != null) organizerWindow.SaveRequested = true;
             RequireCompatibility();
             string target = Target();
@@ -756,7 +763,7 @@ namespace ArmorOverhaul.CraftPaths
         private static void OrganizerButtonPrefix(out ButtonScope __state)
         {
             if (organizerButton == null) pendingBackup = null; // discard a cancelled/failed previous button request
-            __state = new ButtonScope { Previous = organizerButton };
+            __state = new ButtonScope { Previous = organizerButton, Before = successfulWrites };
             organizerButton = __state;
         }
 
@@ -764,12 +771,16 @@ namespace ArmorOverhaul.CraftPaths
         {
             organizerButton = __state.Previous;
             if (__exception != null) pendingBackup = null;
+            if (__exception != null) Error(__exception);
             return __exception;
         }
 
         private static bool OrganizerBackupPrefix(object __instance, ShipConstruct __0)
         {
             if (!Current || organizerButton == null || creatingCommittedBackup || !ReferenceEquals(__0, owner)) return true;
+            // An ordinary overwrite/new file can finish synchronously before KCO
+            // reaches this backup call. Only saves waiting on confirmation defer it.
+            if (successfulWrites > organizerButton.Before) return true;
             // The original handler has already checked KCO's backup settings. Save
             // the request, not a file: cancelled/failed overwrite must create nothing.
             pendingBackup = new BackupRequest { Listener = __instance, Document = document, Ship = owner, Title = CurrentTitle };

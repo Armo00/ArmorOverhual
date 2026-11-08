@@ -294,12 +294,15 @@ namespace KspCraftOrganizer
         public bool BackupAfterSave = true, BackupAfterChange;
         public int NextDelegateCalls, Backups;
         public string LastBackup;
+        public void NullMethod() {}
         [MethodImpl(MethodImplOptions.NoInlining)] public void OnSaveButtonInput()
         {
             new KspAlImpl().saveCurrentCraft();
             if (BackupAfterSave && !BackupAfterChange) CreateCraftBackup(EditorLogic.fetch.ship);
             NextDelegateCalls++;
-            EditorLogic.fetch.saveShip(delegate {});
+            // Actual KCO start() registers NullMethod as ButtonManager's terminal
+            // scene delegate. It does not hand this click to EditorLogic.saveShip.
+            NullMethod();
         }
         [MethodImpl(MethodImplOptions.NoInlining)] public void CreateCraftBackup(ShipConstruct ship)
         {

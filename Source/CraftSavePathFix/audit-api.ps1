@@ -60,6 +60,21 @@ $taskOrgSpecs = @(
     @('KspCraftOrganizer.ShouldCurrentCraftBeSavedQuestionWindow','get_okContinuation',@())
 )
 foreach($taskSpec in $taskOrgSpecs) { $null = Require-CraftMethod $taskOrganizer $taskSpec[0] $taskSpec[1] $taskSpec[2] }
+# KCO owns the actual save; its ButtonManager terminal delegate is empty. The
+# integration fixture must never assume InvokeNextDelegate calls stock Save.
+$taskOrgStart = Require-CraftMethod $taskOrganizer 'KspCraftOrganizer.EditorListenerService' 'start' @()
+$taskOrgNull = Require-CraftMethod $taskOrganizer 'KspCraftOrganizer.EditorListenerService' 'NullMethod' @()
+$taskInit = @($taskOrgStart.Body.Instructions | Where-Object {
+    $_.Operand -and $_.Operand.ToString() -eq 'System.Void ButtonManager.BtnManager::InitializeListener(UnityEngine.UI.Button,UnityEngine.Events.UnityAction,System.String)'
+})
+if($taskInit.Count -ne 1) {throw 'KCO ButtonManager initialization shape changed.'}
+$taskNullDelegate = $taskInit[0].Previous.Previous.Previous
+if($taskNullDelegate.OpCode.Name -ne 'ldftn' -or $taskNullDelegate.Operand.FullName -ne $taskOrgNull.FullName -or
+    @($taskOrgNull.Body.Instructions | Where-Object {$_.OpCode.Name -ne 'nop'}).Count -ne 1 -or
+    $taskOrgNull.Body.Instructions[-1].OpCode.Name -ne 'ret') {
+    throw 'KCO terminal delegate no longer matches the empty callback in the integration fixture.'
+}
+$taskCount++
 foreach($taskWriter in @(
     (Require-CraftMethod $taskGame 'ShipConstruction' 'SaveShipToPath' @('System.String','System.String')),
     (Require-CraftMethod $taskOrganizer 'KspCraftOrganizer.KspAlImpl' 'saveCurrentCraft' @())
@@ -84,6 +99,12 @@ if(!($taskLate.Body.Instructions | Where-Object {$_.Operand -and $_.Operand.ToSt
     throw 'Deferred editor compatibility installation is missing.'
 }
 $taskCount++
-if($taskPlugin.Name.Version.ToString() -ne '0.1.3.0') {throw 'Unexpected deployed assembly version.'}
+$taskOrgSaveHook = $taskPluginType.Methods | Where-Object {$_.Name -eq 'OrganizerSavePrefix'}
+if(!($taskOrgSaveHook.Body.Instructions | Where-Object {$_.OpCode.Name -eq 'ldstr' -and $_.Operand -eq 'saveShip'}) -or
+    !($taskOrgSaveHook.Body.Instructions | Where-Object {$_.Operand -and $_.Operand.ToString() -match 'System.Reflection.MethodBase::Invoke'})) {
+    throw 'KCO button save replacement does not explicitly invoke the stock save request.'
+}
+$taskCount++
+if($taskPlugin.Name.Version.ToString() -ne '0.1.4.0') {throw 'Unexpected deployed assembly version.'}
 $taskCount++
 Write-Output "PASS: $taskCount installed-game API/IL checks (KSP executable not run)."

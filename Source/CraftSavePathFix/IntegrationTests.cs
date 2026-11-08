@@ -262,13 +262,32 @@ internal static class IntegrationTests
         string input = Fixture(nested, "CZ-3I", "CZ-3I", 300);
         string target = Fixture(nested, "CZ-3B", "CZ-3B", 301);
         string root = Fixture(vab, "CZ-3B", "CZ-3B", 302);
+        // The installed KCO ends its ButtonManager chain at NullMethod. This
+        // same-name click must still invoke stock Save without another delegate.
+        Editor.ShipToLoadSelected(target, CraftBrowserDialog.LoadType.Normal);
+        Editor.ship.Payload = "same-name button edit";
+        int initialBackups = listener.Backups, initialNext = listener.NextDelegateCalls;
+        listener.OnSaveButtonInput();
+        Check(ConfigNode.Load(target).Payload == "same-name button edit" && PopupDialog.Pending == null,
+            "KCO button writes current subfolder file despite terminal NullMethod");
+        Check(ConfigNode.Load(root).Payload == "original" && listener.NextDelegateCalls == initialNext + 1,
+            "KCO button preserves root duplicate and remaining ButtonManager delegates");
+        Check(listener.Backups == initialBackups + 1 && ConfigNode.Load(listener.LastBackup).Payload == "same-name button edit",
+            "synchronous button save creates exactly one requested backup of saved version");
+        Editor.ship.Payload = "failed button edit";
+        ConfigNode.FailNext = true;
+        bool failedButton = false;
+        try { listener.OnSaveButtonInput(); } catch (TargetInvocationException) { failedButton = true; }
+        Check(failedButton && ConfigNode.Load(target).Payload == "same-name button edit" && listener.Backups == initialBackups + 1,
+            "failed button write preserves target and creates no save-triggered backup");
+        Fixture(nested, "CZ-3B", "CZ-3B", 301);
         Editor.ShipToLoadSelected(input, CraftBrowserDialog.LoadType.Normal);
         Editor.shipNameField.text = "CZ-3B";
         Editor.ship.Payload = "new CZ-3B";
         int errors = UnityEngine.Debug.ErrorCount, backups = listener.Backups, next = listener.NextDelegateCalls;
         listener.OnSaveButtonInput();
-        Check(PopupDialog.Pending != null, "real KCO Save-button chain asks on CZ-3I to existing CZ-3B");
-        Check(listener.NextDelegateCalls == next + 1, "KCO pre-write does not abort the next ButtonManager delegate");
+        Check(PopupDialog.Pending != null, "KCO button with terminal NullMethod asks on CZ-3I to existing CZ-3B");
+        Check(listener.NextDelegateCalls == next + 1, "replacement save request preserves the next ButtonManager delegate");
         Check(UnityEngine.Debug.ErrorCount == errors, "ordinary same-name collision produces no error");
         Check(ConfigNode.Load(target).Payload == "original" && ConfigNode.Load(root).Payload == "original", "no target is written before confirmation");
         Check(listener.Backups == backups, "KCO save-triggered backup waits for successful confirmation");
@@ -277,6 +296,7 @@ internal static class IntegrationTests
         listener.OnSaveButtonInput();
         PopupDialog.Choose(0);
         Check(ConfigNode.Load(target).Payload == "new CZ-3B", "confirm overwrites Alt_History/CZ-3B");
+        Check(PopupDialog.Pending == null, "one stock confirmation completes button save without a second popup");
         Check(ConfigNode.Load(root).Payload == "original" && ConfigNode.Load(input).Payload == "original", "confirm preserves VAB root copy and original CZ-3I");
         Check(listener.Backups == backups + 1 && ConfigNode.Load(listener.LastBackup).Payload == "new CZ-3B", "one post-save KCO backup contains confirmed saved version");
         Check(UnityEngine.Debug.ErrorCount == errors, "confirm completes without the old save-first exception");
