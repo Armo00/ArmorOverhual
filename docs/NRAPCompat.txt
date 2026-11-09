@@ -1,0 +1,47 @@
+NRAPCompat 0.1.0
+
+Incident
+  KSP.log 2026-11-09: ModuleTestWeight.UpdateSize -> LateUpdate repeatedly
+  throws NullReferenceException (more than 61,000 recorded occurrences).
+  The failing UpdateSize never reaches the statement clearing NRAP's
+  sizeMassNeedsUpdating flag, so the same update is attempted every frame.
+  This predates the separate 18:05 assembly-reflection incident.
+
+Code findings
+  Installed NRAP 1.6.1.1 moves node.attachedPart.transform in two non-root
+  attachment branches without checking whether the opposite node is occupied.
+  It also dereferences the result of partTransform.Find("model") unchecked.
+  The saved CZ-7C inline test weight has a free top node. The log has no IL
+  offset, so the exact null operand in the observed incident is not proven.
+
+Fix
+  Independently installed Harmony patch; original KerbalNRAP.dll is unchanged.
+  UpdateSize: reads of attachment-node transforms become null-safe, and
+  translations skip absent/destroyed target or reference transforms.
+  LateUpdate waits for valid editor/part/model state, preserving pending resize
+  requests. A missing model emits one warning per module instead of exceptions.
+  Original scaling, node positions, mass and cost calculations, UI, update
+  flag clearing and saved fields are retained. No finalizer suppresses errors.
+  Startup validates API/IL and removes its own patches if installation fails.
+
+Build and offline validation
+  dotnet build GameData/zzzArmorOverhual/Source/NRAPCompat -c Release
+  powershell -NoProfile -File GameData/zzzArmorOverhual/tests/NRAPCompat.Tests.ps1
+  Tests transform the actual installed NRAP method instructions and verify
+  complete attachment/movement coverage and unchanged instruction count.
+  Standalone .NET cannot JIT Unity internal calls; tests do not claim a live
+  Harmony installation, runtime null-branch execution or in-game success.
+
+Install / acceptance
+  GameData/zzzArmorOverhual/Plugins/NRAPCompat.dll
+  A new DLL requires a full KSP restart. Do not overwrite loaded DLLs.
+  Check for [NRAPCompat] v0.1.0 enabled and no Patch not installed error.
+  Test loading CZ-7C, then changing mass, height and diameter. Test a weight
+  as root, attached by bottom with free top, and attached by top with free
+  bottom. Connected components should move and empty ends should not throw.
+  Verify save/reload and flight dimensions/mass. Runtime validation is pending.
+  A repeating Waiting for NRAP model warning means the required model is
+  genuinely absent; this patch does not manufacture replacement geometry.
+
+Rollback
+  Remove only NRAPCompat.dll and restart. No craft/save edits are required.

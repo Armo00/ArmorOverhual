@@ -1,0 +1,5 @@
+<Project>
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)..\..\..\..\BuildArtifacts\NRAPCompat\obj\</BaseIntermediateOutputPath>
+  </PropertyGroup>
+</Project>
