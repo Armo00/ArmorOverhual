@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net472</TargetFramework><LangVersion>latest</LangVersion>
+    <NuGetAudit>false</NuGetAudit><AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>..\..\..\..\..\..\BuildArtifacts\RemoteTechPerf.FrameworkSmoke\bin\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../*.cs" Link="%(Filename)%(Extension)" />
+    <Compile Include="../SnapshotTests.cs" Link="SnapshotTests.cs" />
+    <Compile Include="../AntennaTests.cs" Link="AntennaTests.cs" />
+    <Compile Include="../PatchTests.cs" Link="PatchTests.cs" />
+    <Reference Include="RemoteTech"><HintPath>../../../../../RemoteTech/Plugins/RemoteTech.dll</HintPath></Reference>
+    <Reference Include="0Harmony"><HintPath>../../../../../000_Harmony/0Harmony.dll</HintPath></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>../../../../../../KSP_x64_Data/Managed/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>../../../../../../KSP_x64_Data/Managed/UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>../../../../../../KSP_x64_Data/Managed/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

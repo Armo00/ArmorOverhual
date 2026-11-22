@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><NuGetAudit>false</NuGetAudit><NoWarn>SYSLIB0050</NoWarn><OutputPath>..\..\..\..\..\BuildArtifacts\RemoteTechPerf.Tests\bin\</OutputPath></PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="FrameworkSmoke/**/*.cs" />
+    <Compile Include="../MultiGoalSearch.cs" Link="MultiGoalSearch.cs" />
+    <Compile Include="../PathQuery.cs" Link="PathQuery.cs" />
+    <Compile Include="../AntennaPair.cs" Link="AntennaPair.cs" />
+    <Compile Include="../RemoteTechPerfAddon.cs" Link="RemoteTechPerfAddon.cs" />
+    <Reference Include="0Harmony"><HintPath>../../../../000_Harmony/0Harmony.dll</HintPath></Reference>
+    <Reference Include="RemoteTech"><HintPath>../../../../RemoteTech/Plugins/RemoteTech.dll</HintPath></Reference>
+    <Reference Include="Assembly-CSharp"><HintPath>../../../../../KSP_x64_Data/Managed/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>../../../../../KSP_x64_Data/Managed/UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>../../../../../KSP_x64_Data/Managed/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>
