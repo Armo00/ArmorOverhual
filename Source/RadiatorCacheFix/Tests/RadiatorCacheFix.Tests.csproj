@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <NuGetAudit>false</NuGetAudit>
+    <NoWarn>0649</NoWarn>
+    <OutputPath>..\..\..\..\..\BuildArtifacts\RadiatorCacheFix.Tests\bin\</OutputPath>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="../RadiatorCacheFix.cs" Link="RadiatorCacheFix.cs" /></ItemGroup>
+</Project>
