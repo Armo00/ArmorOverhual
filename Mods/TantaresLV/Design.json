@@ -1,0 +1,421 @@
+{
+  "parts": {
+    "hydra_lv_fuel_tank_s2_1": {
+      "title": "Zenit / Energia Block A Tank - 1.654 m",
+      "dry_mass_t": 0.7277777777777777,
+      "rescale": 1.568,
+      "axial_stretch": 1.0551303854875282,
+      "diameter_m": 3.92,
+      "subcategory": "lfo",
+      "source": "TantaresLV-v16.2\\GameData\\TantaresLV\\parts\\ANY_FUEL_TANK\\ZENIT\\_hydra_lv_fuel_tank_s2_1.cfg",
+      "capacity_propellant_t": 18.333333333333332,
+      "capacity_l": 17973.821305927704,
+      "zenit_first_stage_additional_dry_t": 0.26333333333333336
+    },
+    "hydra_lv_fuel_tank_s2_2": {
+      "title": "Zenit / Energia Block A Tank - 3.309 m",
+      "dry_mass_t": 1.4555555555555555,
+      "rescale": 1.568,
+      "axial_stretch": 1.0551303854875282,
+      "diameter_m": 3.92,
+      "subcategory": "lfo",
+      "source": "TantaresLV-v16.2\\GameData\\TantaresLV\\parts\\ANY_FUEL_TANK\\ZENIT\\_hydra_lv_fuel_tank_s2_2.cfg",
+      "capacity_propellant_t": 36.666666666666664,
+      "capacity_l": 35947.64261185541,
+      "zenit_first_stage_additional_dry_t": 0.5266666666666667
+    },
+    "hydra_lv_fuel_tank_s2_3": {
+      "title": "Zenit / Energia Block A Tank - 6.618 m",
+      "dry_mass_t": 2.911111111111111,
+      "rescale": 1.568,
+      "axial_stretch": 1.0551303854875282,
+      "diameter_m": 3.92,
+      "subcategory": "lfo",
+      "source": "TantaresLV-v16.2\\GameData\\TantaresLV\\parts\\ANY_FUEL_TANK\\ZENIT\\_hydra_lv_fuel_tank_s2_3.cfg",
+      "capacity_propellant_t": 73.33333333333333,
+      "capacity_l": 71895.28522371082,
+      "zenit_first_stage_additional_dry_t": 1.0533333333333335
+    },
+    "hydra_lv_fuel_tank_s2_4": {
+      "title": "Zenit / Energia Block A Tank - 13.236 m",
+      "dry_mass_t": 5.822222222222222,
+      "rescale": 1.568,
+      "axial_stretch": 1.0551303854875282,
+      "diameter_m": 3.92,
+      "subcategory": "lfo",
+      "source": "TantaresLV-v16.2\\GameData\\TantaresLV\\parts\\ANY_FUEL_TANK\\ZENIT\\_hydra_lv_fuel_tank_s2_4.cfg",
+      "capacity_propellant_t": 146.66666666666666,
+      "capacity_l": 143790.57044742163,
+      "zenit_first_stage_additional_dry_t": 2.106666666666667
+    },
+    "hydra_lv_engine_mount_s2_2": {
+      "title": "Zenit Second-Stage Engine Mount",
+      "dry_mass_t": 3.9838888888888886,
+      "rescale": 1.568,
+      "axial_stretch": 1,
+      "diameter_m": 3.92,
+      "subcategory": "engineMount",
+      "source": "TantaresLV-v16.2\\GameData\\TantaresLV\\parts\\ANY_FUEL_TANK\\ZENIT\\_hydra_lv_engine_mount_s2_2.cfg",
+      "capacity_propellant_t": 7.566666666666677,
+      "capacity_l": 7418.286248082899
+    },
+    "hydra_lv_nose_fuel_tank_s2_1": {
+      "title": "Energia Block A Nose Tank A",
+      "dry_mass_t": 1.25,
+      "rescale": 1.568,
+      "axial_stretch": 1,
+      "diameter_m": 3.92,
+      "subcategory": "lfo",
+      "source": "TantaresLV-v16.2\\GameData\\TantaresLV\\parts\\ANY_FUEL_TANK\\ZENIT\\_hydra_lv_nose_fuel_tank_s2_1.cfg",
+      "capacity_propellant_t": 10,
+      "capacity_l": 9803.90253050602
+    },
+    "hydra_lv_nose_fuel_tank_s2_2": {
+      "title": "Energia Block A Nose Tank B",
+      "dry_mass_t": 1.25,
+      "rescale": 1.568,
+      "axial_stretch": 1,
+      "diameter_m": 3.92,
+      "subcategory": "lfo",
+      "source": "TantaresLV-v16.2\\GameData\\TantaresLV\\parts\\ANY_FUEL_TANK\\ZENIT\\_hydra_lv_nose_fuel_tank_s2_2.cfg",
+      "capacity_propellant_t": 10,
+      "capacity_l": 9803.90253050602
+    },
+    "rotanev_lv_engine_mount_s4_1": {
+      "title": "Energia-M Single-Engine Mount",
+      "dry_mass_t": 2.0,
+      "rescale": 1.55,
+      "axial_stretch": 1,
+      "diameter_m": 7.75,
+      "subcategory": "engineMount",
+      "source": "TantaresLV-v16.2\\GameData\\TantaresLV\\parts\\ANY_FUEL_TANK\\ENERGIA\\_rotanev_lv_engine_mount_s4_1.cfg",
+      "capacity_propellant_t": 15,
+      "capacity_l": 41395.427725984126
+    },
+    "rotanev_lv_engine_mount_s4_4": {
+      "title": "Energia Four-Engine Mount",
+      "dry_mass_t": 3.0,
+      "rescale": 1.55,
+      "axial_stretch": 1,
+      "diameter_m": 7.75,
+      "subcategory": "engineMount",
+      "source": "TantaresLV-v16.2\\GameData\\TantaresLV\\parts\\ANY_FUEL_TANK\\ENERGIA\\_rotanev_lv_engine_mount_s4_4.cfg",
+      "capacity_propellant_t": 22,
+      "capacity_l": 60713.29399811005
+    },
+    "rotanev_lv_fuel_tank_s4_3": {
+      "title": "Energia-M Core Tank Section",
+      "dry_mass_t": 19.551000000000002,
+      "rescale": 1.55,
+      "axial_stretch": 0.805,
+      "diameter_m": 7.75,
+      "subcategory": "cryogenic",
+      "source": "TantaresLV-v16.2\\GameData\\TantaresLV\\parts\\ANY_FUEL_TANK\\ENERGIA\\_rotanev_lv_fuel_tank_s4_3.cfg",
+      "capacity_propellant_t": 214,
+      "capacity_l": 590574.7688907068
+    },
+    "rotanev_lv_fuel_tank_s4_4": {
+      "title": "Energia Core Tank Section",
+      "dry_mass_t": 27.704,
+      "rescale": 1.55,
+      "axial_stretch": 0.9953629032258065,
+      "diameter_m": 7.75,
+      "subcategory": "cryogenic",
+      "source": "TantaresLV-v16.2\\GameData\\TantaresLV\\parts\\ANY_FUEL_TANK\\ENERGIA\\_rotanev_lv_fuel_tank_s4_4.cfg",
+      "capacity_propellant_t": 590,
+      "capacity_l": 1628220.1572220423
+    },
+    "rotanev_lv_nose_fuel_tank_s4_1": {
+      "title": "Energia Core Nose Tank and Avionics",
+      "dry_mass_t": 3,
+      "rescale": 1.55,
+      "axial_stretch": 1,
+      "diameter_m": 7.75,
+      "subcategory": "cryogenic",
+      "source": "TantaresLV-v16.2\\GameData\\TantaresLV\\parts\\ANY_FUEL_TANK\\ENERGIA\\_rotanev_lv_nose_fuel_tank_s4_1.cfg",
+      "capacity_propellant_t": 145,
+      "capacity_l": 400155.8013511799,
+      "avionics": {
+        "electric_charge": 6000,
+        "command_EC_per_s": 0.1,
+        "SAS_level": 4,
+        "remote_tech_passive_omni_m": 64000000
+      }
+    },
+    "rotanev_lv_toroidal_fuel_tank_s4_1": {
+      "title": "Energia Core Annular Tank S",
+      "dry_mass_t": 2.5,
+      "rescale": 1.55,
+      "axial_stretch": 1,
+      "diameter_m": 7.75,
+      "subcategory": "cryogenic",
+      "source": "TantaresLV-v16.2\\GameData\\TantaresLV\\parts\\ANY_FUEL_TANK\\ENERGIA\\_rotanev_lv_toroidal_fuel_tank_s4_1.cfg",
+      "capacity_propellant_t": 40,
+      "capacity_l": 110387.807269291
+    },
+    "rotanev_lv_toroidal_fuel_tank_s4_2": {
+      "title": "Energia Core Annular Tank L",
+      "dry_mass_t": 5,
+      "rescale": 1.55,
+      "axial_stretch": 1,
+      "diameter_m": 7.75,
+      "subcategory": "cryogenic",
+      "source": "TantaresLV-v16.2\\GameData\\TantaresLV\\parts\\ANY_FUEL_TANK\\ENERGIA\\_rotanev_lv_toroidal_fuel_tank_s4_2.cfg",
+      "capacity_propellant_t": 80,
+      "capacity_l": 220775.614538582
+    },
+    "rotanev_lv_cap_fuel_tank_s4_1": {
+      "title": "Energia Core Tank End Section",
+      "dry_mass_t": 3,
+      "rescale": 1.55,
+      "axial_stretch": 1,
+      "diameter_m": 7.75,
+      "subcategory": "cryogenic",
+      "source": "TantaresLV-v16.2\\GameData\\TantaresLV\\parts\\ANY_FUEL_TANK\\ENERGIA\\_rotanev_lv_cap_fuel_tank_s4_1.cfg",
+      "capacity_propellant_t": 15,
+      "capacity_l": 41395.427725984126,
+      "avionics": {
+        "electric_charge": 6000,
+        "command_EC_per_s": 0.1,
+        "SAS_level": 4,
+        "remote_tech_passive_omni_m": 64000000
+      }
+    },
+    "tantares_lv_engine_rd_170_s0_1": {
+      "title": "RD-170 / RD-171 / RD-175 Kerolox Engine",
+      "dry_mass_t": 9.5,
+      "rescale": 1.52,
+      "axial_stretch": 1,
+      "diameter_m": 3.92,
+      "subcategory": "KeroloxEngines",
+      "source": "TantaresLV-v16.2\\GameData\\TantaresLV\\parts\\ANY_ENGINE\\RD_170\\_tantares_lv_engine_rd_170_s0_1.cfg",
+      "variants": {
+        "RD-170": {
+          "mass_t": 9.75,
+          "thrust_vac_kN": 7904,
+          "min_thrust_vac_kN": 3953,
+          "isp_vac_s": 337.1,
+          "gimbal_axes": [
+            0,
+            0,
+            6,
+            6
+          ]
+        },
+        "RD-171": {
+          "mass_t": 9.5,
+          "thrust_vac_kN": 7904,
+          "min_thrust_vac_kN": 3953,
+          "isp_vac_s": 337.2,
+          "gimbal_axes": [
+            6,
+            6,
+            6,
+            6
+          ]
+        },
+        "RD-175": {
+          "mass_t": 10.2,
+          "thrust_vac_kN": 9800,
+          "min_thrust_vac_kN": 3500,
+          "isp_vac_s": 340,
+          "gimbal_axes": [
+            4,
+            4,
+            4,
+            4
+          ]
+        }
+      }
+    },
+    "tantares_lv_engine_rd_0120_s0_1": {
+      "title": "RD-0120 / RD-0120M Hydrolox Engine",
+      "dry_mass_t": 3.449,
+      "rescale": 1.5625,
+      "axial_stretch": 1,
+      "diameter_m": 2.5,
+      "subcategory": "HydroloxEngines",
+      "source": "TantaresLV-v16.2\\GameData\\TantaresLV\\parts\\ANY_ENGINE\\RD_0120_RD_0122\\_tantares_lv_engine_rd_0120_s0_1.cfg",
+      "variants": {
+        "RD-0120": {
+          "mass_t": 3.449,
+          "thrust_vac_kN": 1961,
+          "min_thrust_vac_kN": 882.45,
+          "isp_vac_s": 454.5,
+          "gimbal_axes": [
+            11,
+            11,
+            11,
+            11
+          ]
+        },
+        "RD-0120M": {
+          "mass_t": 3.449,
+          "thrust_vac_kN": 1961.7,
+          "min_thrust_vac_kN": 745.44,
+          "isp_vac_s": 455.6,
+          "gimbal_axes": [
+            11,
+            11,
+            11,
+            11
+          ]
+        }
+      }
+    },
+    "tantares_lv_engine_rd_120_s0_1": {
+      "title": "RD-120 Zenit Upper-Stage Engine",
+      "dry_mass_t": 1.125,
+      "rescale": 1.576,
+      "axial_stretch": 1,
+      "diameter_m": 2.0,
+      "subcategory": "KeroloxEngines",
+      "source": "TantaresLV-v16.2\\GameData\\TantaresLV\\parts\\ANY_ENGINE\\RD_120\\_tantares_lv_engine_rd_120_s0_1.cfg",
+      "variants": {
+        "RD-120": {
+          "mass_t": 1.125,
+          "thrust_vac_kN": 833.56,
+          "min_thrust_vac_kN": 583.49,
+          "isp_vac_s": 350,
+          "gimbal_axes": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "tantares_lv_engine_rd_8_s0_1": {
+      "title": "RD-8 Vernier Chamber - 1/4 Engine",
+      "dry_mass_t": 0.095,
+      "rescale": 1.576,
+      "axial_stretch": 1,
+      "diameter_m": 0.625,
+      "subcategory": "KeroloxEngines",
+      "source": "TantaresLV-v16.2\\GameData\\TantaresLV\\parts\\ANY_ENGINE\\RD_8\\_tantares_lv_engine_rd_8_s0_1.cfg",
+      "variants": {
+        "RD-8-Chamber": {
+          "mass_t": 0.095,
+          "thrust_vac_kN": 19.61,
+          "min_thrust_vac_kN": 19.61,
+          "isp_vac_s": 342,
+          "gimbal_axes": [
+            0,
+            0,
+            33,
+            33
+          ]
+        }
+      }
+    },
+    "hydra_lv_recovery_bay_srf_1": {
+      "title": "Energia Block A Recovery Equipment Bay A",
+      "dry_mass_t": 0.15,
+      "rescale": 1.568,
+      "axial_stretch": 1,
+      "diameter_m": 0,
+      "subcategory": "serviceBays",
+      "source": "TantaresLV-v16.2\\GameData\\TantaresLV\\parts\\ANY_STRUCTURAL\\ZENIT\\_hydra_lv_recovery_bay_srf_1.cfg"
+    },
+    "hydra_lv_recovery_bay_srf_2": {
+      "title": "Energia Block A Recovery Equipment Bay B",
+      "dry_mass_t": 0.35,
+      "rescale": 1.568,
+      "axial_stretch": 1,
+      "diameter_m": 0,
+      "subcategory": "serviceBays",
+      "source": "TantaresLV-v16.2\\GameData\\TantaresLV\\parts\\ANY_STRUCTURAL\\ZENIT\\_hydra_lv_recovery_bay_srf_2.cfg"
+    },
+    "castor_truss_decoupler_s2_2": {
+      "title": "Zenit Interstage Truss Decoupler",
+      "dry_mass_t": 0.65,
+      "rescale": 1.568,
+      "axial_stretch": 1,
+      "diameter_m": 3.92,
+      "subcategory": "decouplers",
+      "source": "TantaresLV-v16.2\\GameData\\TantaresLV\\parts\\ANY_TRUSS_DECOUPLER\\GENERIC\\_castor_truss_decoupler_s2_2.cfg"
+    },
+    "rotanev_lv_fairing_s4_1": {
+      "title": "Energia / Energia-M PF Fairing Base",
+      "dry_mass_t": 2.50509375,
+      "rescale": 1,
+      "axial_stretch": 1,
+      "diameter_m": 7.5,
+      "subcategory": "fairings",
+      "source": "TantaresLV-v16.2\\GameData\\TantaresLV\\parts\\ANY_FAIRING\\ENERGIA\\_rotanev_lv_fairing_s4_1.cfg"
+    },
+    "hydra_lv_saf_s2_1": {
+      "title": "Zenit PF Fairing Base",
+      "dry_mass_t": 0.460561715712,
+      "rescale": 1,
+      "axial_stretch": 1,
+      "diameter_m": 3.92,
+      "subcategory": "fairings",
+      "source": "TantaresSAF-v3.0\\GameData\\TantaresSAF\\parts\\zenit\\_hydra_lv_saf_s2_1.cfg"
+    }
+  },
+  "sources": {
+    "tantareslv": "6c965326bb85034eb84442743940815a5e8390a6",
+    "ro": "dc3cb2435398925ddd228edd948c2fff04fcfa8c",
+    "energia_core": "https://www.buran.ru/htm/2stage.htm",
+    "energia_m": "https://www.buran.ru/htm/bigbook5.htm",
+    "zenit": "RO_RN_Zenit_Tanks.cfg"
+  },
+  "notes": [
+    "AO volume ratios; capacities calculated offline, no tank arithmetic in cfg.",
+    "User-authoritative Energia Ts: diameter 7.75 m, height 58.765 m, dry 50 t, propellant 797 t, wet 847 t. Four RD-0120 included.",
+    "Block A: diameter 3.92 m, height 39.46 m, dry 25 t including 0.4 t separator and 0.5 t recovery housings, propellant 340 t, wet 365 t.",
+    "Energia-M conceptual core baseline 244 t propellant / 28 t dry; unflown design, sources differ.",
+    "Zenit keeps 320.91 / 80.9 t propellant and 27.99 / 8.5 t stage dry mass. B9 mass-only ZenitFirstStage body subtypes preserve the heavier Zenit structure; no B9 resource switching.",
+    "RD-8 single chamber carries one quarter of full engine thrust and mass.",
+    "No RCS module exists in the 24-part allowlist; RD-8 remains an engine.",
+    "Recovery bays are 0.15 / 0.35 t housings; no reserve or simulated recovery hardware.",
+    "Core nose and M cap include 6000 EC, 0.1 EC/s computer, SAS 4 and RemoteTech 64 Mm passive omni.",
+    "Energia + 4 Block A = 2307 t wet; adding 100 t payload gives 2407 t before any external payload carrier.",
+    "PF bases use their own diameter controller and no TweakScale; all other imported parts use stack with nominal actual diameter.",
+    "Mission reference: core ignition T-7 s, 470 s after liftoff; booster ignition T-3 s, 156 s after liftoff. Burn duration requires a throttle profile, not an artificial change to engine ISP.",
+    "Original user-edited Energia is preserved; the calibrated example follows the selected 47-part connection tree and uses a 100 t test payload."
+  ],
+  "stage_reference": {
+    "core": {
+      "diameter_m": 7.75,
+      "height_m": 58.765,
+      "dry_t": 50,
+      "propellant_t": 797,
+      "wet_t": 847,
+      "ignition_lead_s": 7,
+      "post_liftoff_burn_s": 470,
+      "ideal_full_throttle_burn_s": 452.87182212200406,
+      "mean_throttle_for_reference": 0.9494168178658366
+    },
+    "booster": {
+      "diameter_m": 3.92,
+      "height_m": 39.46,
+      "dry_t": 25,
+      "propellant_t": 340,
+      "wet_t": 365,
+      "ignition_lead_s": 3,
+      "post_liftoff_burn_s": 156,
+      "ideal_full_throttle_burn_s": 142.20386931933197,
+      "mean_throttle_for_reference": 0.89436395798322
+    }
+  },
+  "calibrated_user_example": {
+    "file": "AO - Energia - Calibrated.craft",
+    "part_count": 47,
+    "dry_mass_t": 250.99534882999998,
+    "main_propellant_t": 2157.0,
+    "loaded_launcher_mass_t": 2407.99534883,
+    "payload_t": 100,
+    "template_sha256": "4333253df443969a83fc8fd859d374619d8c38c746ce08832ce55e608a385fc6",
+    "ground_support_mass_t": 40.0,
+    "loaded_pad_assembly_mass_t": 2447.99534883,
+    "source_test_payload_t": 10.0,
+    "calibrated_test_payload_t": 100,
+    "tree_and_ids_preserved": true,
+    "max_stack_node_gap_m": 7.669336186180563e-11,
+    "source_unchanged": true,
+    "external_carrier_and_separator_mass_t": 0.9953488299999833
+  }
+}

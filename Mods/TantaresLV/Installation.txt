@@ -1,0 +1,65 @@
+TantaresLV Energia / Energia-M / Zenit adaptation - 2026-11-17
+
+24 original part IDs; no cloned engines or unrelated Soviet launchers.
+RD-170/RD-171 and RD-0120/RD-0120M remain shared-part RF CONFIG variants.
+RD-8 is one chamber of a four-chamber engine, 19.61 kN and 0.095 t each.
+All propellant capacities are calculated offline and written as literal litres.
+
+The user-supplied Energia baseline replaces the earlier stage-mass assumptions:
+Ts: 7.75 m x 58.765 m, 50 t dry / 847 t wet including four RD-0120.
+Block A: 3.92 m x 39.46 m, 25 t dry / 365 t wet including RD-170,
+0.4 t radial separator and two recovery housings totalling 0.5 t.
+Nose avionics: 6000 EC, command computer, SAS 4 and RemoteTech passive omni.
+Energia-M's end section receives the same avionics and retains its core's
+28 t dry / 244 t propellant baseline. Recovery housings are not recovery systems.
+
+FAIRINGS AND SCALING
+rotanev_lv_fairing_s4_1: Procedural Fairings, default 7.5 m, range 5-10 m.
+hydra_lv_saf_s2_1: Procedural Fairings, default 3.92 m, range 2.5-5 m.
+PF owns base geometry, attachment nodes, mass and shielding; attach separate
+PF panels to the connect nodes. Each base provides a top payload decoupler.
+The 22 other imported parts use stack TweakScale with actual nominal diameters.
+Both PF bases exclude TweakScale to avoid two competing resize controllers.
+
+SOURCE ASSETS
+TantaresLV v16.2, commit 6c965326bb85034eb84442743940815a5e8390a6.
+TantaresSAF v3.0, commit f0ac4ea6c901692a49b043f0273de4734330cd70.
+RO engine reference, commit dc3cb2435398925ddd228edd948c2fff04fcfa8c.
+PF 6.8.0 source reference, official tag v6.8.0.0.
+Original artwork remains under its vendor GameData paths and is not in AO Git.
+All 139 installed vendor files still match AssetManifest.json; no vendor cfg or
+model is changed by this revision. Parameter changes are AO-owned cfg patches.
+
+DOCUMENTS AND EXAMPLES
+ParameterReport.txt: complete mass ledger, dimensions, compatibility and timing.
+Design.json: fixed capacities, component masses and complete stage references.
+Validation.json: offline checks; SampleReport.json: three published examples.
+CalibrationReport.json: preserved source hash, connection tree and mass accounting.
+
+AO - Energia - Calibrated.craft follows the user's selected Energia exactly:
+same IDs, tree, booster azimuths and NFLV separators. The test payload is set
+to the user's 100 t design reference without changing its shape. New
+node positions, fuel snapshots and stack sizes are calibrated to this revision.
+The original AO - Energia.craft and .crmgr sidecars remain untouched. Old craft
+keep saved tank loads and TweakScale snapshots; use the calibrated example.
+Launch clamps are retained and their ground mass is excluded from flight mass.
+The shared body tanks offer a B9 mass-only ZenitFirstStage structure subtype
+which preserves Zenit's 27.99 t first-stage dry mass. B9 does not switch fuel.
+AO - Energia-M.craft and AO - Zenit-2.craft are refreshed after confirming that
+the original generated examples have not been edited. They include PF panels;
+runtime fairing shell mass is additional to the reported fixed masses.
+
+REBUILD AND VALIDATION
+Reference inputs: BuildArtifacts/TantaresStudy-20261116 (cfg.py can refresh
+stock-cache.cfg and extra-cache.cfg from the installed ModuleManager cache).
+Run build.py, samples.py, calibrate.py TEMPLATE, verify.py and report.py in
+tools/tantares. Outputs stage under BuildArtifacts/TantaresImplementation-20261117.
+calibrate.py reads the selected source without editing it and requires the
+20261116 Design.json to interpret its original attachment-node scaling.
+Do not use build.py --install for an existing installation: it refuses vendor
+directory replacement. samples.py --samples-dir only creates new files.
+
+871 offline checks and the installed KSP ConfigNode parser passed. KSP was not
+started; actual ModuleManager, editor/PF behavior and flight need an in-game
+check later. Reference ignition and burn times require hold-down and a throttle
+profile; this adaptation does not implement an automatic launch sequencer.

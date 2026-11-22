@@ -1,0 +1,52 @@
+[
+  {
+    "file": "AO - Zenit-2.craft",
+    "part_count": 16,
+    "dry_mass_t": 36.9505617157,
+    "main_propellant_t": 401.81,
+    "loaded_launcher_mass_t": 438.7605617157,
+    "payload_t": 0,
+    "stack_node_gaps_below_m": 1e-07,
+    "procedural_fairing_skin_mass_additional": true,
+    "engine_modes": {
+      "tantares.lv.engine.rd.120.s0.1_2100000003": "RD-120",
+      "tantares.lv.engine.rd.8.s0.1_2100000004": "RD-8-Chamber",
+      "tantares.lv.engine.rd.8.s0.1_2100000005": "RD-8-Chamber",
+      "tantares.lv.engine.rd.8.s0.1_2100000006": "RD-8-Chamber",
+      "tantares.lv.engine.rd.8.s0.1_2100000007": "RD-8-Chamber",
+      "tantares.lv.engine.rd.170.s0.1_2100000016": "RD-171"
+    }
+  },
+  {
+    "file": "AO - Energia-M.craft",
+    "part_count": 19,
+    "dry_mass_t": 79.50509375,
+    "main_propellant_t": 924.0,
+    "loaded_launcher_mass_t": 1003.50509375,
+    "payload_t": 0,
+    "stack_node_gaps_below_m": 1e-07,
+    "procedural_fairing_skin_mass_additional": true,
+    "engine_modes": {
+      "tantares.lv.engine.rd.0120.s0.1_2100000003": "RD-0120M",
+      "tantares.lv.engine.rd.170.s0.1_2100000013": "RD-170",
+      "tantares.lv.engine.rd.170.s0.1_2100000019": "RD-170"
+    }
+  },
+  {
+    "file": "AO - Energia - Calibrated.craft",
+    "part_count": 47,
+    "dry_mass_t": 250.99534882999998,
+    "main_propellant_t": 2157.0,
+    "loaded_launcher_mass_t": 2407.99534883,
+    "payload_t": 100,
+    "template_sha256": "4333253df443969a83fc8fd859d374619d8c38c746ce08832ce55e608a385fc6",
+    "ground_support_mass_t": 40.0,
+    "loaded_pad_assembly_mass_t": 2447.99534883,
+    "source_test_payload_t": 10.0,
+    "calibrated_test_payload_t": 100,
+    "tree_and_ids_preserved": true,
+    "max_stack_node_gap_m": 7.669336186180563e-11,
+    "source_unchanged": true,
+    "external_carrier_and_separator_mass_t": 0.9953488299999833
+  }
+]

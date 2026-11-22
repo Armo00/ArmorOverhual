@@ -1,0 +1,63 @@
+{
+  "checks": 871,
+  "parts": 24,
+  "engine_configs": 6,
+  "samples": [
+    {
+      "file": "AO - Zenit-2.craft",
+      "part_count": 16,
+      "dry_mass_t": 36.9505617157,
+      "main_propellant_t": 401.81,
+      "loaded_launcher_mass_t": 438.7605617157,
+      "payload_t": 0,
+      "stack_node_gaps_below_m": 1e-07,
+      "procedural_fairing_skin_mass_additional": true,
+      "engine_modes": {
+        "tantares.lv.engine.rd.120.s0.1_2100000003": "RD-120",
+        "tantares.lv.engine.rd.8.s0.1_2100000004": "RD-8-Chamber",
+        "tantares.lv.engine.rd.8.s0.1_2100000005": "RD-8-Chamber",
+        "tantares.lv.engine.rd.8.s0.1_2100000006": "RD-8-Chamber",
+        "tantares.lv.engine.rd.8.s0.1_2100000007": "RD-8-Chamber",
+        "tantares.lv.engine.rd.170.s0.1_2100000016": "RD-171"
+      }
+    },
+    {
+      "file": "AO - Energia.craft",
+      "part_count": 40,
+      "dry_mass_t": 150.0,
+      "main_propellant_t": 2157.0,
+      "loaded_launcher_mass_t": 2307.0,
+      "payload_t": 0,
+      "stack_node_gaps_below_m": 1e-07,
+      "procedural_fairing_skin_mass_additional": false,
+      "engine_modes": {
+        "tantares.lv.engine.rd.0120.s0.1_2100000003": "RD-0120",
+        "tantares.lv.engine.rd.0120.s0.1_2100000004": "RD-0120",
+        "tantares.lv.engine.rd.0120.s0.1_2100000005": "RD-0120",
+        "tantares.lv.engine.rd.0120.s0.1_2100000006": "RD-0120",
+        "tantares.lv.engine.rd.170.s0.1_2100000014": "RD-170",
+        "tantares.lv.engine.rd.170.s0.1_2100000022": "RD-170",
+        "tantares.lv.engine.rd.170.s0.1_2100000030": "RD-170",
+        "tantares.lv.engine.rd.170.s0.1_2100000038": "RD-170"
+      }
+    },
+    {
+      "file": "AO - Energia-M.craft",
+      "part_count": 19,
+      "dry_mass_t": 79.50509375,
+      "main_propellant_t": 924.0,
+      "loaded_launcher_mass_t": 1003.50509375,
+      "payload_t": 0,
+      "stack_node_gaps_below_m": 1e-07,
+      "procedural_fairing_skin_mass_additional": true,
+      "engine_modes": {
+        "tantares.lv.engine.rd.0120.s0.1_2100000003": "RD-0120M",
+        "tantares.lv.engine.rd.170.s0.1_2100000013": "RD-170",
+        "tantares.lv.engine.rd.170.s0.1_2100000019": "RD-170"
+      }
+    }
+  ],
+  "asset_files": 139,
+  "ksp_started": false,
+  "live_editor_and_flight_verified": false
+}
