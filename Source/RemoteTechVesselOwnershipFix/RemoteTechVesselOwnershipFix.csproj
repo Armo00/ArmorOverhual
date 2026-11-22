@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>RemoteTechVesselOwnershipFix</AssemblyName>
+    <LangVersion>7.3</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <DebugType>none</DebugType>
+    <NuGetAudit>false</NuGetAudit>
+    <GameRoot>$(MSBuildThisFileDirectory)..\..\..\..\</GameRoot>
+    <OutputPath>$(GameRoot)BuildArtifacts\RemoteTechVesselOwnershipFix\bin\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp" HintPath="$(GameRoot)KSP_x64_Data\Managed\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(GameRoot)KSP_x64_Data\Managed\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(GameRoot)GameData\000_Harmony\0Harmony.dll" Private="false" />
+    <Reference Include="RemoteTech" HintPath="$(GameRoot)GameData\RemoteTech\Plugins\RemoteTech.dll" Private="false" />
+  </ItemGroup>
+</Project>
