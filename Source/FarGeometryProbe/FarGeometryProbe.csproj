@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <DebugType>none</DebugType>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GameRoot>$(MSBuildThisFileDirectory)..\..\..\..\</GameRoot>
+    <OutputPath>$(GameRoot)BuildArtifacts\FarGeometryProbe\bin\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp" HintPath="$(GameRoot)KSP_x64_Data\Managed\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(GameRoot)KSP_x64_Data\Managed\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="UnityEngine.PhysicsModule" HintPath="$(GameRoot)KSP_x64_Data\Managed\UnityEngine.PhysicsModule.dll" Private="false" />
+    <Reference Include="FerramAerospaceResearch" HintPath="$(GameRoot)GameData\FerramAerospaceResearch\Plugins\FerramAerospaceResearch.dll" Private="false" />
+    <Reference Include="FerramAerospaceResearch.Base" HintPath="$(GameRoot)GameData\FerramAerospaceResearch\Plugins\FerramAerospaceResearch.Base.dll" Private="false" />
+    <Reference Include="Scale_Redist" HintPath="$(GameRoot)GameData\999_Scale_Redist.dll" Private="false" />
+  </ItemGroup>
+</Project>
