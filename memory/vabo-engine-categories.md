@@ -17,6 +17,11 @@ VABOrganizer defines 8 base subcategories (in `VABOrganizer/Subcategories/engine
 
 Engines that support switching between fundamentally different fuel types (e.g. Kerolox ↔ Hypergolic, Hydrolox ↔ Methalox) belong in MultipropellantEngines. Engines switching only within the same fuel family (e.g. MMH/NTO ↔ UDMH/NTO) stay in their original category.
 
+2026-12-20: Phase out Monopropellant Engines (`monoEngines`) gradually. Keep VenStockRevamp `TinyOMS` in `HypergolicEngines` even though its RF setup uses only Hydrazine. This is an editor grouping decision, not a change to propellants or the Service Tank group (`monoprop`).
+
+- VenStockRevamp: `liquidEngineMiniTurbo`, `VenLV909b`, `AerobeeMk1` and `AerobeeMk2` use `MultipropellantEngines` (Kerolox and hypergolic options).
+- KIU: both `KCLV_YF219` configurations use methane and oxygen, so it belongs in `MethaloxEngines`.
+
 ## What was moved to MultipropellantEngines (2026-06-07)
 
 ### stock.cfg — SquadPartsOverhaul (5 engines)

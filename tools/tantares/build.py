@@ -111,7 +111,7 @@ def tanks():
         name=f'hydra_lv_fuel_tank_s2_{i}'
         prop=330*length/18
         n=base(name,f'Zenit / Energia Block A Tank - {length*BOOSTER_SCALE*BOOSTER_STRETCH:.3f} m',
-               13.1*length/18,BOOSTER_SCALE,'FuelTank','zenit energia energia-m block-a kerolox tank 3.92','lfo',3.92,'FuelTank.cfg',BOOSTER_STRETCH)
+               13.1*length/18,BOOSTER_SCALE,'FuelTank','zenit energia energia-m block-a kerolox tank 3.92','realRockets',3.92,'FuelTank.cfg',BOOSTER_STRETCH)
         remove(n,'RESOURCE'); remove(n,'MODULE[ModuleFuelTanks]')
         DESIGN[name]['capacity_propellant_t']=prop
         DESIGN[name]['capacity_l']=fixed_tank(n,prop,KERO)
@@ -136,7 +136,7 @@ def tanks():
     for i in (1,2):
         name=f'hydra_lv_nose_fuel_tank_s2_{i}'
         n=base(name,f'Energia Block A Nose Tank {"AB"[i-1]}',1.25,BOOSTER_SCALE,'FuelTank',
-               'energia energia-m block-a nose kerolox tank 3.92','lfo',3.92,'FuelTank.cfg')
+               'energia energia-m block-a nose kerolox tank 3.92','realRockets',3.92,'FuelTank.cfg')
         remove(n,'RESOURCE'); remove(n,'MODULE[ModuleFuelTanks]')
         DESIGN[name]['capacity_propellant_t']=10
         DESIGN[name]['capacity_l']=fixed_tank(n,10,KERO)
@@ -157,7 +157,7 @@ def tanks():
         mount='engine_mount' in name
         n=base(name,title,mass,CORE_SCALE,'Structural' if mount else 'FuelTank',
                'energia energia-m block-ts core hydrolox tank 7.75'+(' engine mount' if mount else ''),
-               'engineMount' if mount else 'cryogenic',7.75,'FuelTank.cfg',stretch)
+               'engineMount' if mount else 'realRockets',7.75,'FuelTank.cfg',stretch)
         remove(n,'RESOURCE'); remove(n,'MODULE[ModuleFuelTanks]')
         DESIGN[name]['capacity_propellant_t']=prop
         DESIGN[name]['capacity_l']=fixed_tank(n,prop,HYDRO)
