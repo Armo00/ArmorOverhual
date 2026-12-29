@@ -2,7 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net472</TargetFramework>
     <AssemblyName>RoboticsKJRCompat</AssemblyName>
-    <Version>1.4.3</Version>
+    <Version>1.4.4</Version>
     <RootNamespace>ArmorOverhaul.Robotics</RootNamespace>
     <ImplicitUsings>disable</ImplicitUsings>
     <Nullable>disable</Nullable>

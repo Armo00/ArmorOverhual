@@ -4,7 +4,8 @@
 
 - Plug-in: `Plugins/RoboticsKJRCompat.dll`
 - Source: `Source/RoboticsKJRCompat/`
-- Current development version: 1.4.3 (uncommitted as of 2026-08-23)
+- Current development version: 1.4.4
+- Flight handlers are instance methods because KSP EventData inspects the delegate target. Remove them on disable or destruction and reattach on re-enable.
 - Target: KSP 1.12.x Breaking Ground `BaseServo` parts with Kerbal Joint Reinforcement Continued.
 - No timer or per-frame polling is accepted for lock-state synchronization.
 

@@ -384,20 +384,45 @@ namespace ArmorOverhaul.Robotics
     [KSPAddon(KSPAddon.Startup.Flight, false)]
     public sealed class RoboticsKjrCompatFlightController : MonoBehaviour
     {
-        private static bool subscribed;
+        private bool started;
+        private bool subscribed;
 
         private void Start()
         {
-            if (!RoboticsKjrCompatibility.IsActive)
+            started = true;
+            SubscribeEvents();
+        }
+
+        private void OnEnable()
+        {
+            if (started)
+            {
+                SubscribeEvents();
+            }
+        }
+
+        private void SubscribeEvents()
+        {
+            if (subscribed || !RoboticsKjrCompatibility.IsActive)
             {
                 return;
             }
 
-            UnsubscribeEvents();
-            GameEvents.onRoboticPartLockChanged.Add(OnRoboticPartLockChanged);
-            GameEvents.onVesselGoOffRails.Add(OnVesselGoOffRails);
-            GameEvents.onVesselDestroy.Add(OnVesselDestroy);
+            // KSP EventData reads delegate.Target.GetType() during Add.
+            // Keep the target and the registration lifetime on the same scene object.
             subscribed = true;
+            try
+            {
+                GameEvents.onRoboticPartLockChanged.Add(OnRoboticPartLockChanged);
+                GameEvents.onVesselGoOffRails.Add(OnVesselGoOffRails);
+                GameEvents.onVesselDestroy.Add(OnVesselDestroy);
+            }
+            catch
+            {
+                UnsubscribeEvents();
+                throw;
+            }
+
             SanitizeVessel(FlightGlobals.ActiveVessel);
         }
 
@@ -411,7 +436,7 @@ namespace ArmorOverhaul.Robotics
             UnsubscribeEvents();
         }
 
-        private static void UnsubscribeEvents()
+        private void UnsubscribeEvents()
         {
             if (!subscribed)
             {
@@ -425,12 +450,12 @@ namespace ArmorOverhaul.Robotics
             subscribed = false;
         }
 
-        private static void OnVesselGoOffRails(Vessel vessel)
+        private void OnVesselGoOffRails(Vessel vessel)
         {
             SanitizeVessel(vessel);
         }
 
-        private static void OnVesselDestroy(Vessel vessel)
+        private void OnVesselDestroy(Vessel vessel)
         {
             RoboticsKjrCompatibility.ForgetVessel(vessel);
         }
@@ -452,7 +477,7 @@ namespace ArmorOverhaul.Robotics
             }
         }
 
-        private static void OnRoboticPartLockChanged(Part part, bool servoIsLocked)
+        private void OnRoboticPartLockChanged(Part part, bool servoIsLocked)
         {
             if (part == null)
             {
