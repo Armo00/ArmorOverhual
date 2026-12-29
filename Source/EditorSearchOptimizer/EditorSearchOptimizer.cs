@@ -8,14 +8,14 @@ using KSP.UI.Screens;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
 
-[assembly: KSPAssembly("EditorSearchOptimizer", 0, 1)]
+[assembly: KSPAssembly("EditorSearchOptimizer", 0, 2)]
 [assembly: KSPAssemblyDependency("HarmonyKSP", 1, 0)]
 
 namespace ArmorOverhaul.EditorSearch
 {
     // Does not replace matching/sorting logic, thumbnails, or other mods' icon hooks.
     [KSPAddon(KSPAddon.Startup.Instantly, true)]
-    public sealed class SearchOptimizer : MonoBehaviour
+    public sealed partial class SearchOptimizer : MonoBehaviour
     {
         internal const string Prefix = "[EditorSearchOptimizer] ";
         private const string PatchId = "DrArmor.EditorSearchOptimizer";
@@ -44,7 +44,8 @@ namespace ArmorOverhaul.EditorSearch
                 Patch(harmony, AccessTools.Method(typeof(BasePartCategorizer), "SearchField_OnValueChange"), nameof(CancelPrefix), null);
                 Patch(harmony, AccessTools.Method(typeof(BasePartCategorizer), "SearchField_OnClick"), nameof(EmptyClickPrefix), null);
                 enabledPatch = true;
-                Debug.Log(Prefix + "v0.1.0 enabled: search icons budget=5ms, max=24/frame; stock matching and mod hooks retained.");
+                Debug.Log(Prefix + "v0.2.0 enabled: search icons budget=5ms, max=24/frame; stock matching and mod hooks retained.");
+                InstallPurchaseRefresh(harmony);
             }
             catch (Exception error)
             {
@@ -105,6 +106,7 @@ namespace ArmorOverhaul.EditorSearch
             private int generation;
             private EditorPartList owner;
             private bool running;
+            internal bool IsBuilding(EditorPartList list) { return running && ReferenceEquals(owner, list); }
             public void Cancel()
             {
                 generation++;

@@ -35,6 +35,45 @@ $generation = $job.GetField('generation',$flags)
 $cancel.Invoke($fakeJob,@())
 $cancel.Invoke($fakeJob,@())
 Assert-Condition ($generation.GetValue($fakeJob) -eq 2) 'Cancellation did not invalidate stale batches'
+
+$partType = $ksp.GetType('AvailablePart', $true)
+$firstPart = [Runtime.Serialization.FormatterServices]::GetUninitializedObject($partType)
+$secondPart = [Runtime.Serialization.FormatterServices]::GetUninitializedObject($partType)
+$displayed = [AvailablePart[]]@($firstPart, $secondPart)
+$sameOrder = $type.GetMethod('SamePartsInOrder', $flags)
+foreach ($case in @(
+    @{Parts = [AvailablePart[]]@($firstPart, $secondPart); Expected = $true},
+    @{Parts = [AvailablePart[]]@($secondPart, $firstPart); Expected = $false},
+    @{Parts = [AvailablePart[]]@($firstPart); Expected = $false},
+    @{Parts = [AvailablePart[]]@($firstPart, $firstPart); Expected = $false}
+)) {
+    $actual = $sameOrder.Invoke($null, [object[]]@($displayed, $case.Parts))
+    Assert-Condition ($actual -eq $case.Expected) 'Purchase refresh accepted different ordered results'
+}
+
+$tooltip = $ksp.GetType('KSP.UI.Screens.Editor.PartListTooltipController', $true)
+$purchase = $tooltip.GetMethod('onPurchaseProceed', $flags)
+$refresh = $editor.GetMethod('Refresh', [Type]::EmptyTypes)
+$readIl = [HarmonyLib.PatchProcessor].GetMethod('GetOriginalInstructions', [Type[]]@([Reflection.MethodBase], [Reflection.Emit.ILGenerator]))
+$instructions = $readIl.Invoke($null, [object[]]@($purchase, $null))
+$originalOpcodes = @($instructions | ForEach-Object { $_.opcode })
+$originalOperands = @($instructions | ForEach-Object { ,$_.operand })
+$transpiler = $type.GetMethod('ReplacePurchaseRefresh', $flags)
+$patched = $transpiler.Invoke($null, [object[]](,$instructions))
+$replacement = $type.GetMethod('RefreshAfterPurchase', $flags)
+Assert-Condition ($patched.Count -eq $originalOpcodes.Count) 'Purchase transaction instruction count changed'
+$replacements = 0
+for ($index = 0; $index -lt $patched.Count; $index++) {
+    $instruction = $patched[$index]
+    if ($refresh.Equals($originalOperands[$index])) {
+        Assert-Condition ($instruction.opcode -eq [Reflection.Emit.OpCodes]::Call -and $replacement.Equals($instruction.operand)) 'Purchase refresh call was not replaced'
+        $replacements++
+    } else {
+        Assert-Condition ($instruction.opcode -eq $originalOpcodes[$index] -and [object]::Equals($instruction.operand, $originalOperands[$index])) 'Unrelated purchase instruction changed'
+    }
+}
+Assert-Condition ($replacements -eq 1) 'Expected exactly one replacement in the stock purchase callback'
+
 $sourcePath = Join-Path $projectRoot 'GameData\zzzArmorOverhual\Source\EditorSearchOptimizer\EditorSearchOptimizer.cs'
 $sourceText = [IO.File]::ReadAllText($sourcePath)
 Assert-Condition ($sourceText.Contains('list.ToArray()')) 'Search results must be snapshotted, not truncated'
@@ -43,4 +82,4 @@ Assert-Condition ($sourceText.Contains('fallback = true')) 'Stock fallback missi
 Assert-Condition ($sourceText.Contains('ticket == generation')) 'Stale-search protection missing'
 Assert-Condition (-not $sourceText.Contains('Task.Run')) 'Unity work must remain on the main thread'
 Assert-Condition (-not (Test-Path (Join-Path $projectRoot 'GameData\zzzArmorOverhual\Source\EditorSearchOptimizer\obj'))) 'Build artifacts leaked into GameData'
-Write-Output 'PASS: 6 batch-budget cases, cancellation generations, installed editor API, full-result snapshot, mod hooks, fallback, and build isolation.'
+Write-Output 'PASS: 6 batch-budget cases, cancellation generations, editor API, mod hooks, fallback, build isolation, purchase result ordering, and stock purchase IL.'
