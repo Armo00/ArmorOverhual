@@ -9,7 +9,7 @@ using RemoteTech.SimpleTypes;
 using UnityEngine;
 using Debug = UnityEngine.Debug;
 
-[assembly: KSPAssembly("RemoteTechPerf", 0, 1)]
+[assembly: KSPAssembly("RemoteTechPerf", 0, 2)]
 [assembly: KSPAssemblyDependency("HarmonyKSP", 1, 0)]
 
 namespace ArmorOverhaul.RemoteTechPerf
@@ -32,24 +32,35 @@ namespace ArmorOverhaul.RemoteTechPerf
             var harmony = new Harmony(PatchId);
             try
             {
-                ConfigNode config = GameDatabase.Instance.GetConfigNode("ARMOR_REMOTETECH_PERF");
-                sharedRoutes = Option(config, "sharedRoutes");
-                querySnapshots = Option(config, "querySnapshots");
-                singlePassAntennas = Option(config, "singlePassAntennas");
+                bool enableGuard = ReadOptions(GameDatabase.Instance);
+                installed = true;
+                if (enableGuard) MapRendererGuard.TryInstall();
+                else Debug.Log("[RemoteTechPerf] Map renderer guard disabled (option off, missing or invalid).");
                 if (!sharedRoutes && !singlePassAntennas)
                 {
-                    Debug.Log("[RemoteTechPerf] Disabled by configuration."); return;
+                    Debug.Log("[RemoteTechPerf] Route and antenna optimizations disabled.");
+                    return;
                 }
                 Install(harmony);
-                installed = true;
-                Debug.Log("[RemoteTechPerf] v0.1.0 enabled: sharedRoutes=" + sharedRoutes
+                Debug.Log("[RemoteTechPerf] v0.2.1 enabled: sharedRoutes=" + sharedRoutes
                     + ", querySnapshots=" + (sharedRoutes && querySnapshots) + ", singlePassAntennas=" + singlePassAntennas);
             }
             catch (Exception error)
             {
                 harmony.UnpatchAll(PatchId);
-                Debug.LogError("[RemoteTechPerf] Not installed: " + error);
+                Debug.LogError("[RemoteTechPerf] Route and antenna patches failed: " + error);
             }
+        }
+
+        internal static bool ReadOptions(GameDatabase database)
+        {
+            // GetConfigNode takes a file URL. Find the node by type, including nested mod folders.
+            ConfigNode[] nodes = database.GetConfigNodes("ARMOR_REMOTETECH_PERF");
+            ConfigNode config = nodes.Length == 0 ? null : nodes[nodes.Length - 1];
+            sharedRoutes = Option(config, "sharedRoutes");
+            querySnapshots = Option(config, "querySnapshots");
+            singlePassAntennas = Option(config, "singlePassAntennas");
+            return Option(config, "mapRendererGuard", false);
         }
 
         internal static void Install(Harmony harmony)
@@ -70,10 +81,10 @@ namespace ArmorOverhaul.RemoteTechPerf
             if (singlePassAntennas) harmony.Patch(linkMethod, new HarmonyMethod(typeof(RemoteTechPerfAddon), nameof(GetLink)));
         }
 
-        private static bool Option(ConfigNode config, string name)
+        private static bool Option(ConfigNode config, string name, bool fallback = true)
         {
             bool value;
-            return config == null || !bool.TryParse(config.GetValue(name), out value) || value;
+            return config != null && bool.TryParse(config.GetValue(name), out value) ? value : fallback;
         }
 
         private static bool DishSees(IAntenna dish, ISatellite target, ISatellite source)
@@ -122,7 +133,8 @@ namespace ArmorOverhaul.RemoteTechPerf
                 nextReport = Stopwatch.GetTimestamp() + 60 * Stopwatch.Frequency;
                 Debug.Log("[RemoteTechPerf] route queries=" + queries + ", totalMs="
                     + (queryTicks * 1000.0 / Stopwatch.Frequency).ToString("F1") + ", positionReads=" + positionReads
-                    + ", link queries=" + linkQueries + ", linkMs=" + (linkTicks * 1000.0 / Stopwatch.Frequency).ToString("F1"));
+                    + ", link queries=" + linkQueries + ", linkMs=" + (linkTicks * 1000.0 / Stopwatch.Frequency).ToString("F1")
+                    + ", mapSkipped=" + MapRendererGuard.SkippedEdges + ", mapRebuilds=" + MapRendererGuard.Rebuilds);
             }
             return false;
         }

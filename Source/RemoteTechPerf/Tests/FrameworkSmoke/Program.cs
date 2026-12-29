@@ -14,13 +14,22 @@ internal static class FrameworkProgram
             }
             return null;
         };
-        Run();
+        try { Run(); }
+        catch (Exception error)
+        {
+            // Some Unity exception formatters require a running player.
+            for (; error != null; error = error.InnerException)
+                Console.Error.WriteLine(error.GetType().FullName + ": " + error.Message + "\n" + error.StackTrace);
+            Environment.ExitCode = 1;
+        }
     }
     [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
     static void Run()
     {
+        ConfigTests.Run();
         SnapshotTests.Run();
         AntennaTests.Run();
+        MapRendererTests.Run();
         PatchTests.Run();
     }
 }

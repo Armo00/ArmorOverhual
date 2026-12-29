@@ -5,7 +5,7 @@
     <OutputPath>..\..\..\..\..\..\BuildArtifacts\RemoteTechPerf.FrameworkSmoke\bin\</OutputPath>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../../*.cs" Link="%(Filename)%(Extension)" />
+    <ProjectReference Include="../../RemoteTechPerf.csproj" />
     <Compile Include="../SnapshotTests.cs" Link="SnapshotTests.cs" />
     <Compile Include="../AntennaTests.cs" Link="AntennaTests.cs" />
     <Compile Include="../PatchTests.cs" Link="PatchTests.cs" />

@@ -18,7 +18,7 @@ stay under BuildArtifacts, outside GameData.
    encountered satellite for one synchronous query, using reference-identity
    keys. No snapshot survives to a later query/physics tick. Original powered and
    relay neighbor restrictions are retained. Empty retiring SPU lists are excluded
-   from this query; other RemoteTech rendering/lifecycle bugs are not patched.
+   from this query.
 3. `AntennaPair` replaces `AbstractRangeModel.GetLink`'s repeated lazy antenna
    enumeration/sorting with a single capture per endpoint. Original direction/FOV
    predicates, Standard/Additive formulas, static clamp lifetime, float-sum
@@ -26,23 +26,37 @@ stay under BuildArtifacts, outside GameData.
    are retained. LOS, blackout checks and UI range calculations remain in their
    existing code paths. There is no persistent antenna cache.
 
-The addon has no per-frame Update/FixedUpdate loop. It hooks only the existing
-calculation entry points. Startup validates the patched layout; installation
-failure removes only this addon's patches. Every minute of route activity it
+4. `MapRendererGuard` skips invalid endpoints before RT evaluates map visibility.
+   After RT unregisters a satellite, it rebuilds the map's edge set only if an edge
+   still references the retired object. A separate object with the same vessel ID
+   stays eligible. An unrelated empty SPU list defers rebuilding to avoid hashing
+   an unavailable vessel. The visibility check still protects the current map.
+
+The addon has no per-frame Update/FixedUpdate loop. The map guard uses its own
+Harmony ID so a failed map install can be rolled back independently. Every minute of route activity it
 reports cumulative query count/time, query position reads and link count/time
 with the `[RemoteTechPerf]` prefix. These are calculation timings, not measured FPS.
 
 ## Configuration and rollback
 
 `GameData/zzzArmorOverhual/Mods/RemoteTech/RemoteTechPerf.cfg` is read at the main
-menu on startup. The initial deployment enables all three options.
+menu on startup. Starting with 0.2.1 the addon looks up the node by type, using
+the last `ARMOR_REMOTETECH_PERF` node returned by GameDatabase. Version 0.2.0
+treated the type as a URL and could silently fall back to the defaults.
+The deployed configuration enables all four options. Set
+`mapRendererGuard = false` to disable only the map patch. Missing or malformed
+values for this option leave the guard disabled. On startup, look for
+`[RemoteTechPerf] Map renderer guard enabled.` The periodic route log includes
+cumulative skipped visibility checks (`mapSkipped`) and cache repairs (`mapRebuilds`).
 
-| Mode | sharedRoutes | querySnapshots | singlePassAntennas |
-| --- | --- | --- | --- |
-| Original RemoteTech | false | false | false |
-| Step 1 only | true | false | false |
-| Steps 1 + 2 | true | true | false |
-| All three | true | true | true |
+| Mode | sharedRoutes | querySnapshots | singlePassAntennas | mapRendererGuard |
+| --- | --- | --- | --- | --- |
+| All disabled | false | false | false | false |
+| Map guard only | false | false | false | true |
+| Step 1 only | true | false | false | false |
+| Steps 1 + 2 | true | true | false | false |
+| Previous optimizations | true | true | true | false |
+| All enabled | true | true | true | true |
 
 Query snapshots require shared routes. Antenna optimization can be toggled
 independently. Restart after configuration changes. Removing only RemoteTechPerf.dll
@@ -82,6 +96,13 @@ Verified offline:
 - In a separate .NET Framework process, the installed Harmony really intercepts
   the installed RemoteTech methods: private cache injection, result injection,
   step-1/step-2 selection and one connection callback per query are verified.
+- FrameworkSmoke reads a nested config through KSP's GameDatabase and exercises
+  all four switches and their defaults against the release addon.
+  The headless renderer runs the
+  installed unregister method body against a matching cache field. A test
+  visibility method substitutes for Unity's camera, using real RT vessel getters.
+  Cases cover changed hashes, same-ID replacements, temporary SPU loss, a batch
+  of 4096 healthy links plus one invalid link, and independent map rollback.
 - The game's old Harmony is incompatible with the .NET 8 detour self-test. Use
   the FrameworkSmoke executable for real detour tests; the .NET 8 harness tests
   algorithm results without activating Harmony. Neither accesses a KSP process.

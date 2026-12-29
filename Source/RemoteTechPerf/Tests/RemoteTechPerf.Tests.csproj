@@ -6,6 +6,7 @@
     <Compile Include="../PathQuery.cs" Link="PathQuery.cs" />
     <Compile Include="../AntennaPair.cs" Link="AntennaPair.cs" />
     <Compile Include="../RemoteTechPerfAddon.cs" Link="RemoteTechPerfAddon.cs" />
+    <Compile Include="../MapRendererGuard.cs" Link="MapRendererGuard.cs" />
     <Reference Include="0Harmony"><HintPath>../../../../000_Harmony/0Harmony.dll</HintPath></Reference>
     <Reference Include="RemoteTech"><HintPath>../../../../RemoteTech/Plugins/RemoteTech.dll</HintPath></Reference>
     <Reference Include="Assembly-CSharp"><HintPath>../../../../../KSP_x64_Data/Managed/Assembly-CSharp.dll</HintPath><Private>false</Private></Reference>
