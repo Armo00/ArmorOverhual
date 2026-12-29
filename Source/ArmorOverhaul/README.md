@@ -1,5 +1,20 @@
 # ArmorOverhaul plugin
 
+## Procedural Real Fuels Tank
+
+`Mods/ProceduralParts/TankPrice.cfg` targets the renamed `proceduralTankRealFuels`
+part. Procedural Parts 2.8 prices the shell at 14.375 funds per geometric kL.
+RealFuels retains its hardware and insulation charges. With ModuleFuelTanks
+present, PP omits the full resource cost that KSP subtracts before charging
+for the actual load. `ModuleAOProceduralTank` supplies that missing amount
+once. Recheck this compensation if either upstream mod changes its pricing.
+
+In the editor the RealFuels group shows empty, current and full costs and
+masses. The display reads the stock effective part mass and all cost modifiers.
+It refreshes every 0.2 seconds while the part menu is open. No mass modifier
+is added. Run `tests/ProceduralTank.Tests.ps1` in a fresh PowerShell process
+to compare the readouts against KSP's managed ship totals offline.
+
 ## Arc reactor resource converter
 
 `ModuleArcReactor` extends the stock `ModuleResourceConverter` with a
