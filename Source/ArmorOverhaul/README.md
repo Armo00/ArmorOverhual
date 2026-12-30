@@ -1,5 +1,17 @@
 # ArmorOverhaul plugin
 
+## RCS sound on multi-bank parts
+
+`AORcsAudio.cs` registers the KSP effect `AO_RCS_AUDIO`. Each additional
+`ModuleRCSFX` bank reports individual nozzle powers to that effect. It forwards
+the maximum power to one matching `RSE_AUDIO` loop, including a zero on shutdown.
+The primary bank remains on the normal `RSE_RCS` path. The plugin uses no
+hard reference to Rocket Sound Enhancement and no per-frame vessel scan.
+
+Ship `Plugins/ArmorOverhaul.dll` together with `zz_RocketSoundEnhancement/`.
+See [setup and tests](../../docs/RocketSoundEnhancement.md) for the exact
+effect names, optional dependencies and checks against a rebuilt MM cache.
+
 ## Procedural Real Fuels Tank
 
 `Mods/ProceduralParts/TankPrice.cfg` targets the renamed `proceduralTankRealFuels`
